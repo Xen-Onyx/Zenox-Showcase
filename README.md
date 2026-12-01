@@ -22,6 +22,7 @@
   - Chat and push-to-talk; speech is recognized on the PC.
   - Live screen streaming with touch and trackpad control, plus a keyboard tray.
   - Two-way file transfer.
+- **Zenox Deck.** A separate, lightweight app that turns an old Android phone into a Wi-Fi Stream Deck ([details below](#zenox-deck)).
 - **Reliability work.**
   - The LLM runs in its own worker process, with GPU offload sized to the free VRAM.
   - A backend watchdog, verified by a 28-scenario simulation.
@@ -34,6 +35,36 @@
 | ![Desktop app](images/zenox-1-masaustu.png) | ![Phone app — live screen](images/zenox-2-telefon-canli-ekran.png) |
 
 <sub>Screenshots use the real interfaces with demo data.</sub>
+
+## Zenox Deck
+
+**An old Android phone becomes a Wi-Fi Stream Deck, with frosted-glass pill buttons, real app icons and a big StandBy clock.**
+
+![Zenox Deck on the phone: home page, apps with real icons, StandBy clock and the launch animation](images/deck-1-telefon.png)
+
+- **Separate and lightweight.**
+  - The Deck runs its buttons itself, so Zenox's language model, voice and companion never wake up.
+  - It works even when Zenox is closed.
+  - The PC side uses only the Python standard library.
+- **Phone app** (Android, Java + WebView, under 200 KB).
+  - A custom launch animation.
+  - It finds the PC on the same Wi-Fi by itself; there is no address or QR code to type.
+  - New versions arrive over Wi-Fi and install with one tap on the phone.
+- **Buttons.**
+  - Media, volume, Discord mute and deafen, screenshot, lock, apps and websites.
+  - OBS hotkeys on F13–F22. No keyboard has these keys, so they never clash with anything.
+  - Before every press, stuck Ctrl/Shift/Alt/Win keys are released, so a button never turns into a shortcut in the app in front.
+- **StandBy.** When idle, the phone shows a large clock on black, with the date and its battery level. At night (22:00–07:00) the clock turns red; the screen is never dimmed.
+- **Deck Studio on the PC.** Edit with drag and drop, pick icons, record hotkeys, and choose wallpapers and styles. Every change reaches the phone within a second.
+- **Secure by default.**
+  - The phone pairs once with a 6-digit code; scanning the QR code fills it in.
+  - The phone can only press buttons. Changing the layout or running commands works only on the PC.
+  - Only local-network and Tailscale addresses are accepted, and wrong codes trigger per-device and global lockouts.
+- **Smooth on an old phone.** In the app, live blur is replaced by layered translucency, and the screen is locked to 60 Hz.
+
+![Deck Studio on the PC](images/deck-2-studio.png)
+
+<sub>Real interfaces with demo data (clock, PC load and battery).</sub>
 
 ## Architecture
 
@@ -58,6 +89,8 @@ flowchart LR
 ## Tech stack
 
 Python 3.12 · FastAPI · llama-cpp-python (CUDA) · faster-whisper · Silero VAD · Supertonic (ONNX) · Electron · Three.js · Capacitor (Android) · Tailscale
+
+Zenox Deck: Python standard library · vanilla JavaScript · Android WebView (Java)
 
 It runs on a laptop with an RTX 4050 (6 GB VRAM) and 16 GB of RAM.
 
@@ -95,6 +128,12 @@ This is a personal project in active development since September 2026.
   - Bilgisayar ekranını canlı izleme; dokunarak, trackpad'le ve klavyeyle kontrol.
   - İki yönlü dosya aktarımı.
   - Bağlantı yalnızca Tailscale üzerinden, cihaz başına anahtarla kurulur.
+- **Zenox Deck (eski telefon → Wi-Fi tuş panosu):**
+  - Zenox'tan ayrı, hafif bir uygulamadır. Tuşları kendisi çalıştırır; Zenox'un dil modeli, sesi ve masaüstü arkadaşı hiç devreye girmez, Zenox kapalıyken de çalışır.
+  - Buzlu cam görünümlü hap tuşlar ve gerçek uygulama simgeleri vardır. Boşta kalınca büyük bir bekleme saati açılır: altında tarih ve telefonun pil yüzdesi yazar, gece kırmızıya döner.
+  - Telefon uygulaması (Android) özel bir açılış animasyonuyla açılır. Aynı Wi-Fi'daki bilgisayarı kendisi bulur; yeni sürümünü de Wi-Fi'dan indirir, telefonda tek dokunuşla kurulur.
+  - Bilgisayardaki Deck Studio'da sürükle-bırak düzenleme yapılır; her değişiklik telefona 1 saniyede yansır.
+  - Telefon yalnızca tuşlara basabilir; düzeni ve ayarları yalnızca bilgisayar değiştirir. Eşleşme bir kerelik 6 haneli kodla yapılır; yalnızca yerel ağdan ve Tailscale'den gelen bağlantı kabul edilir.
 - **Sağlamlık:**
   - Dil modeli ayrı bir süreçte çalışır ve boş ekran kartı belleğine göre yüklenir.
   - Backend bekçisi 28 senaryoluk bir benzetimle doğrulanmıştır.
